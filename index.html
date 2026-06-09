@@ -1,0 +1,1032 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .app {
+    font-family: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    background: #f0eeff;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+  .banner {
+    background: #534ab7;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .banner h1 {
+    font-size: 18px;
+    color: #eeedfe;
+    font-weight: 700;
+  }
+  .banner p {
+    font-size: 18px;
+    color: #afa9ec;
+    margin-top: 2px;
+  }
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+  }
+  .scard {
+    flex: 1;
+    border-radius: 5px;
+    padding: 0.6rem;
+    text-align: center;
+  }
+  .scard.sc-q {
+    background: #b5d4f4;
+    border: 2px solid #185fa5;
+  }
+  .scard.sc-ok {
+    background: #c0dd97;
+    border: 2px solid #3b6d11;
+  }
+  .scard.sc-err {
+    background: #f7c1c1;
+    border: 2px solid #a32d2d;
+  }
+  .scard-num {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .sc-q .scard-num {
+    color: #0c447c;
+  }
+  .sc-ok .scard-num {
+    color: #27500a;
+  }
+  .sc-err .scard-num {
+    color: #791f1f;
+  }
+  .scard-lbl {
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .sc-q .scard-lbl {
+    color: #185fa5;
+  }
+  .sc-ok .scard-lbl {
+    color: #3b6d11;
+  }
+  .sc-err .scard-lbl {
+    color: #a32d2d;
+  }
+  .prog-wrap {
+    background: #c0bbee;
+    border-radius: 20px;
+    height: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: #534ab7;
+    transition: width 0.4s;
+  }
+  .qframe {
+    background: #fff;
+    border: 3px solid #7f77dd;
+    border-radius: 18px;
+    padding: 1.25rem 1rem;
+  }
+  .qnum-badge {
+    display: inline-block;
+    background: #eeedfe;
+    color: #3c3489;
+    border: 2px solid #534ab7;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 12px;
+    margin-bottom: 0.75rem;
+  }
+  .sentence-box {
+    background: #fffbf0;
+    border: 2px solid #ef9f27;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.1rem;
+    font-size: 30px;
+    color: #2c2c2a;
+    line-height: 1.9;
+    text-align: center;
+  }
+  .blank {
+    display: inline-block;
+    background: #faeeda;
+    border-bottom: 3px solid #ba7517;
+    border-radius: 4px;
+    min-width: 90px;
+    height: 28px;
+    vertical-align: middle;
+    margin: 0 5px;
+  }
+  .choices {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+  .choice-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    max-width: 150px;
+  }
+  .genre-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #534ab7;
+    background: #eeedfe;
+    border: 2px solid #7f77dd;
+    border-radius: 8px;
+    padding: 2px 8px;
+    text-align: center;
+    width: 100%;
+  }
+  .cbtn {
+    width: 100%;
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-family: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    border: 3px solid #185fa5;
+    background: #1d6fd8;
+    color: #fff;
+    transition:
+      transform 0.1s,
+      filter 0.1s;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cbtn:hover:not(:disabled) {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+  }
+  .cbtn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .cbtn:disabled {
+    cursor: default;
+  }
+  .cbtn.correct {
+    background: #2e7d00 !important;
+    border-color: #173404 !important;
+    color: #fff !important;
+    transform: scale(1.07);
+  }
+  .cbtn.wrong {
+    background: #b71c1c !important;
+    border-color: #501313 !important;
+    color: #fff !important;
+  }
+  .feedback {
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.85rem;
+    display: none;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .feedback.show {
+    display: block;
+  }
+  .fb-ok {
+    background: #2e7d00;
+    border-color: #173404;
+    color: #fff;
+  }
+  .fb-err {
+    background: #b71c1c;
+    border-color: #501313;
+    color: #fff;
+  }
+  .btn-next {
+    display: none;
+    width: 100%;
+    margin-top: 0.85rem;
+    background: #534ab7;
+    color: #eeedfe;
+    border: none;
+    border-radius: 12px;
+    padding: 11px;
+    font-family: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-next:hover {
+    background: #3c3489;
+  }
+  .result-panel {
+    display: none;
+    background: #fff;
+    border: 3px solid #534ab7;
+    border-radius: 18px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+  .result-panel h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #3c3489;
+    margin-bottom: 0.75rem;
+  }
+  .score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #eeedfe;
+    border: 4px solid #534ab7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.85rem;
+  }
+  .score-big {
+    font-size: 26px;
+    font-weight: 700;
+    color: #3c3489;
+  }
+  .score-sub {
+    font-size: 11px;
+    color: #534ab7;
+  }
+  .msg {
+    font-size: 14px;
+    color: #444441;
+    margin-bottom: 1.1rem;
+    padding: 0.65rem 1rem;
+    background: #eeedfe;
+    border-radius: 10px;
+    border: 2px solid #afa9ec;
+  }
+  .btn-restart {
+    background: #1d9e75;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 28px;
+    font-family: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-restart:hover {
+    background: #0f6e56;
+  }
+</style>
+
+<div class="app">
+  <div class="banner">
+    <h1>🎯 L'accord des adjectifs</h1>
+    <p>Choisis la bonne forme selon le genre et le nombre !</p>
+  </div>
+  <div class="stats-row">
+    <div class="scard sc-q">
+      <div class="scard-num" id="s-cur">1</div>
+      <div class="scard-lbl">Question</div>
+    </div>
+    <div class="scard sc-ok">
+      <div class="scard-num" id="s-ok">0</div>
+      <div class="scard-lbl">Bravo !</div>
+    </div>
+    <div class="scard sc-err">
+      <div class="scard-num" id="s-err">0</div>
+      <div class="scard-lbl">Erreurs</div>
+    </div>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="qframe" id="qcard">
+    <div class="qnum-badge" id="qnum">Question 1 / 60</div>
+    <div class="sentence-box" id="sent"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn-next" id="btn-next" onclick="next()">
+      Phrase suivante →
+    </button>
+  </div>
+  <div class="result-panel" id="result">
+    <h2>Activité terminée !</h2>
+    <div class="score-circle">
+      <div class="score-big" id="res-score"></div>
+      <div class="score-sub" id="res-total">/ 60</div>
+    </div>
+    <div class="msg" id="res-msg"></div>
+    <button class="btn-restart" onclick="restart()">🔄 Recommencer</button>
+  </div>
+</div>
+
+<script>
+  const QS = [
+    {
+      s: "Le chien ___ joue dans le jardin.",
+      ms: "brun",
+      mp: "bruns",
+      fs: "brune",
+      fp: "brunes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les roses ___ embaument la pièce.",
+      ms: "rouge",
+      mp: "rouges",
+      fs: "rouge",
+      fp: "rouges",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "J'ai rencontré une fille ___.",
+      ms: "timide",
+      mp: "timides",
+      fs: "timide",
+      fp: "timides",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les enfants ___ courent dans la cour.",
+      ms: "agile",
+      mp: "agiles",
+      fs: "agile",
+      fp: "agiles",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Mon professeur est très ___.",
+      ms: "sévère",
+      mp: "sévères",
+      fs: "sévère",
+      fp: "sévères",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les fleurs ___ poussent au printemps.",
+      ms: "sauvage",
+      mp: "sauvages",
+      fs: "sauvage",
+      fp: "sauvages",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "La maison est ___.",
+      ms: "grand",
+      mp: "grands",
+      fs: "grande",
+      fp: "grandes",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les élèves ___ ont réussi l'examen.",
+      ms: "studieux",
+      mp: "studieux",
+      fs: "studieuse",
+      fp: "studieuses",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Un garçon ___ a frappé à la porte.",
+      ms: "jeune",
+      mp: "jeunes",
+      fs: "jeune",
+      fp: "jeunes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les filles ___ chantent en chœur.",
+      ms: "joyeux",
+      mp: "joyeux",
+      fs: "joyeuse",
+      fp: "joyeuses",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Le vieux chat est ___.",
+      ms: "paresseux",
+      mp: "paresseux",
+      fs: "paresseuse",
+      fp: "paresseuses",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "La petite sœur est très ___.",
+      ms: "courageux",
+      mp: "courageux",
+      fs: "courageuse",
+      fp: "courageuses",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les arbres ___ perdent leurs feuilles.",
+      ms: "vieux",
+      mp: "vieux",
+      fs: "vieille",
+      fp: "vieilles",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "J'ai trouvé une montre ___.",
+      ms: "précieux",
+      mp: "précieux",
+      fs: "précieuse",
+      fp: "précieuses",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Des oiseaux ___ survolent la forêt.",
+      ms: "blanc",
+      mp: "blancs",
+      fs: "blanche",
+      fp: "blanches",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "La neige ___ recouvre les toits.",
+      ms: "épais",
+      mp: "épais",
+      fs: "épaisse",
+      fp: "épaisses",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Mon frère est ___.",
+      ms: "gentil",
+      mp: "gentils",
+      fs: "gentille",
+      fp: "gentilles",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les valises ___ sont difficiles à porter.",
+      ms: "lourd",
+      mp: "lourds",
+      fs: "lourde",
+      fp: "lourdes",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Une actrice ___ a reçu un prix.",
+      ms: "talentueux",
+      mp: "talentueux",
+      fs: "talentueuse",
+      fp: "talentueuses",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Le livre que j'ai lu était ___.",
+      ms: "passionnant",
+      mp: "passionnants",
+      fs: "passionnante",
+      fp: "passionnantes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les nuits ___ durent longtemps en hiver.",
+      ms: "long",
+      mp: "longs",
+      fs: "longue",
+      fp: "longues",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Un homme ___ marche dans la rue.",
+      ms: "élégant",
+      mp: "élégants",
+      fs: "élégante",
+      fp: "élégantes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Des idées ___ ont été proposées.",
+      ms: "nouveau",
+      mp: "nouveaux",
+      fs: "nouvelle",
+      fp: "nouvelles",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Ma cousine est très ___.",
+      ms: "sportif",
+      mp: "sportifs",
+      fs: "sportive",
+      fp: "sportives",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les couleurs ___ illuminent le tableau.",
+      ms: "vif",
+      mp: "vifs",
+      fs: "vive",
+      fp: "vives",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Un enfant ___ a dessiné ce portrait.",
+      ms: "doué",
+      mp: "doués",
+      fs: "douée",
+      fp: "douées",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "La réponse de l'élève était ___.",
+      ms: "correct",
+      mp: "corrects",
+      fs: "correcte",
+      fp: "correctes",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les routes ___ sont dangereuses.",
+      ms: "glissant",
+      mp: "glissants",
+      fs: "glissante",
+      fp: "glissantes",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Mon voisin a une voiture ___.",
+      ms: "rapide",
+      mp: "rapides",
+      fs: "rapide",
+      fp: "rapides",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Des chaussures ___ ornaient la vitrine.",
+      ms: "pointu",
+      mp: "pointus",
+      fs: "pointue",
+      fp: "pointues",
+      g: "f",
+      n: "p",
+    },
+    // 30 nouvelles phrases
+    {
+      s: "Le ciel ___ annonce la pluie.",
+      ms: "gris",
+      mp: "gris",
+      fs: "grise",
+      fp: "grises",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les montagnes ___ se couvrent de neige.",
+      ms: "haut",
+      mp: "hauts",
+      fs: "haute",
+      fp: "hautes",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "J'ai acheté une robe ___.",
+      ms: "beau",
+      mp: "beaux",
+      fs: "belle",
+      fp: "belles",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les garçons ___ ont gagné le match.",
+      ms: "fort",
+      mp: "forts",
+      fs: "forte",
+      fp: "fortes",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Ma grand-mère est très ___.",
+      ms: "doux",
+      mp: "doux",
+      fs: "douce",
+      fp: "douces",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Le repas était vraiment ___.",
+      ms: "délicieux",
+      mp: "délicieux",
+      fs: "délicieuse",
+      fp: "délicieuses",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les mers ___ attirent les touristes.",
+      ms: "bleu",
+      mp: "bleus",
+      fs: "bleue",
+      fp: "bleues",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Un chat ___ dort sur le canapé.",
+      ms: "noir",
+      mp: "noirs",
+      fs: "noire",
+      fp: "noires",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les pommes ___ sont tombées de l'arbre.",
+      ms: "mûr",
+      mp: "mûrs",
+      fs: "mûre",
+      fp: "mûres",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Cette histoire est très ___.",
+      ms: "triste",
+      mp: "tristes",
+      fs: "triste",
+      fp: "tristes",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les bébés ___ gazouillent dans le parc.",
+      ms: "mignon",
+      mp: "mignons",
+      fs: "mignonne",
+      fp: "mignonnes",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "La forêt semble très ___.",
+      ms: "dense",
+      mp: "denses",
+      fs: "dense",
+      fp: "denses",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Mon oncle est un homme ___.",
+      ms: "discret",
+      mp: "discrets",
+      fs: "discrète",
+      fp: "discrètes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les journées ___ se succèdent en été.",
+      ms: "chaud",
+      mp: "chauds",
+      fs: "chaude",
+      fp: "chaudes",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Une feuille ___ volait dans le vent.",
+      ms: "léger",
+      mp: "légers",
+      fs: "légère",
+      fp: "légères",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les soldats ___ défendaient la ville.",
+      ms: "brave",
+      mp: "braves",
+      fs: "brave",
+      fp: "braves",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "La tarte aux pommes était ___.",
+      ms: "bon",
+      mp: "bons",
+      fs: "bonne",
+      fp: "bonnes",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Des nuages ___ cachaient le soleil.",
+      ms: "épais",
+      mp: "épais",
+      fs: "épaisse",
+      fp: "épaisses",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Une voix ___ résonnait dans le couloir.",
+      ms: "grave",
+      mp: "graves",
+      fs: "grave",
+      fp: "graves",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les joueurs ___ ont quitté le terrain.",
+      ms: "fatigué",
+      mp: "fatigués",
+      fs: "fatiguée",
+      fp: "fatiguées",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Mon chien est très ___.",
+      ms: "obéissant",
+      mp: "obéissants",
+      fs: "obéissante",
+      fp: "obéissantes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les étoiles ___ brillent dans le ciel.",
+      ms: "brillant",
+      mp: "brillants",
+      fs: "brillante",
+      fp: "brillantes",
+      g: "f",
+      n: "p",
+    },
+    {
+      s: "Une odeur ___ envahit la cuisine.",
+      ms: "fort",
+      mp: "forts",
+      fs: "forte",
+      fp: "fortes",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les résultats sont très ___.",
+      ms: "encourageant",
+      mp: "encourageants",
+      fs: "encourageante",
+      fp: "encourageantes",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "La fillette portait un chapeau ___.",
+      ms: "rond",
+      mp: "ronds",
+      fs: "ronde",
+      fp: "rondes",
+      g: "m",
+      n: "s",
+    },
+    {
+      s: "Les chemins ___ mènent au village.",
+      ms: "tortueux",
+      mp: "tortueux",
+      fs: "tortueuse",
+      fp: "tortueuses",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Cette décision semble ___.",
+      ms: "sage",
+      mp: "sages",
+      fs: "sage",
+      fp: "sages",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les enfants ont reçu des cadeaux ___.",
+      ms: "magnifique",
+      mp: "magnifiques",
+      fs: "magnifique",
+      fp: "magnifiques",
+      g: "m",
+      n: "p",
+    },
+    {
+      s: "Une lumière ___ éclairait la salle.",
+      ms: "doux",
+      mp: "doux",
+      fs: "douce",
+      fp: "douces",
+      g: "f",
+      n: "s",
+    },
+    {
+      s: "Les loups ___ hurlent la nuit.",
+      ms: "sauvage",
+      mp: "sauvages",
+      fs: "sauvage",
+      fp: "sauvages",
+      g: "m",
+      n: "p",
+    },
+  ];
+
+  const LABELS = ["m.s.", "m.p.", "f.s.", "f.p."];
+  const KEYS = ["ms", "mp", "fs", "fp"];
+
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function getCorrect(q) {
+    return q.g === "m"
+      ? q.n === "s"
+        ? q.ms
+        : q.mp
+      : q.n === "s"
+        ? q.fs
+        : q.fp;
+  }
+
+  function getCorrectKey(q) {
+    return q.g === "m"
+      ? q.n === "s"
+        ? "ms"
+        : "mp"
+      : q.n === "s"
+        ? "fs"
+        : "fp";
+  }
+
+  let questions, idx, good, bad, answered;
+
+  function init() {
+    questions = shuffle([...QS]);
+    idx = 0;
+    good = 0;
+    bad = 0;
+    document.getElementById("result").style.display = "none";
+    document.getElementById("qcard").style.display = "block";
+    document.getElementById("s-ok").textContent = "0";
+    document.getElementById("s-err").textContent = "0";
+    document.getElementById("res-total").textContent = "/ " + questions.length;
+    show();
+  }
+
+  function show() {
+    const q = questions[idx];
+    const correctKey = getCorrectKey(q);
+    const correct = q[correctKey];
+    document.getElementById("qnum").textContent =
+      "Question " + (idx + 1) + " / " + questions.length;
+    document.getElementById("s-cur").textContent = idx + 1;
+    document.getElementById("prog").style.width =
+      Math.round((idx / questions.length) * 100) + "%";
+    document.getElementById("sent").innerHTML = q.s.replace(
+      "___",
+      "<span class='blank'></span>",
+    );
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("btn-next").style.display = "none";
+    answered = false;
+
+    const ch = document.getElementById("choices");
+    ch.innerHTML = "";
+    KEYS.forEach((k, i) => {
+      const wrap = document.createElement("div");
+      wrap.className = "choice-wrap";
+      const lbl = document.createElement("div");
+      lbl.className = "genre-label";
+      lbl.textContent = LABELS[i];
+      const btn = document.createElement("button");
+      btn.className = "cbtn";
+      btn.textContent = q[k];
+      btn.dataset.key = k;
+      btn.onclick = () => answer(btn, k === correctKey, q, correct, correctKey);
+      wrap.appendChild(lbl);
+      wrap.appendChild(btn);
+      ch.appendChild(wrap);
+    });
+  }
+
+  function answer(btn, ok, q, correct, correctKey) {
+    if (answered) return;
+    answered = true;
+    document.querySelectorAll(".cbtn").forEach((b) => {
+      b.disabled = true;
+      if (b.dataset.key === correctKey) b.classList.add("correct");
+    });
+    const fb = document.getElementById("feedback");
+    if (ok) {
+      btn.classList.add("correct");
+      good++;
+      document.getElementById("s-ok").textContent = good;
+      fb.className = "feedback fb-ok show";
+      fb.textContent = "✅ Bravo ! « " + correct + " » est la bonne réponse !";
+    } else {
+      btn.classList.add("wrong");
+      bad++;
+      document.getElementById("s-err").textContent = bad;
+      fb.className = "feedback fb-err show";
+      const gStr = q.g === "m" ? "masculin" : "féminin";
+      const nStr = q.n === "s" ? "singulier" : "pluriel";
+      fb.textContent =
+        "❌ L'adjectif doit être au " +
+        gStr +
+        " " +
+        nStr +
+        ". La bonne réponse est « " +
+        correct +
+        " ».";
+    }
+    const nb = document.getElementById("btn-next");
+    nb.style.display = "block";
+    nb.textContent =
+      idx === questions.length - 1
+        ? "Voir mon résultat 🏆"
+        : "Phrase suivante →";
+  }
+
+  function next() {
+    idx++;
+    if (idx >= questions.length) {
+      finish();
+      return;
+    }
+    show();
+  }
+
+  function finish() {
+    document.getElementById("qcard").style.display = "none";
+    document.getElementById("prog").style.width = "100%";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("res-score").textContent = good;
+    const pct = Math.round((good / questions.length) * 100);
+    let msg;
+    if (pct === 100) msg = "Parfait ! Tu maîtrises l'accord des adjectifs ! 🏆";
+    else if (pct >= 80)
+      msg = "Très bien ! Quelques petites erreurs à revoir. 🌟";
+    else if (pct >= 60) msg = "Pas mal ! Continue à t'entraîner. 💪";
+    else msg = "Il faut revoir les accords en genre et en nombre. 📚";
+    document.getElementById("res-msg").textContent = msg;
+  }
+
+  function restart() {
+    init();
+  }
+  init();
+</script>
